@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abhinav Dixit — Portfolio
 
-## Getting Started
+Interactive frontend engineering portfolio built with Next.js App Router,
+TypeScript, Tailwind CSS, Framer Motion, and Lucide.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Release checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+No environment variables or external runtime services are required.
 
-To learn more about Next.js, take a look at the following resources:
+## Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Import the GitHub repository into Vercel.
+2. Use the **Next.js** preset and the default root directory.
+3. Build command: `npm run build`
+4. Install command: `npm ci`
+5. Add `abhinavdixit.com` and any desired subdomains in Project Settings →
+   Domains.
+6. Configure the domain's DNS records as shown by Vercel.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The generated Open Graph image is available at `/opengraph-image`; the résumé
+is served at `/Abhinav_Dixit_Frontend_Resume.pdf`.
 
-## Deploy on Vercel
+## Production notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The site is statically prerendered; interactive telemetry starts only in the
+  browser and only when its mode is active.
+- The OG image is generated at build time by Next.js metadata routes.
+- Reduced-motion preferences are respected by ambient, kinetic, physics, and
+  blueprint effects.
+- `metadataBase` and canonical share URLs currently target
+  `https://abhinavdixit.com`.
