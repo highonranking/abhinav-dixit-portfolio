@@ -10,6 +10,7 @@ import {
   Link,
   Mail,
   Search,
+  Terminal,
   Volume2,
   VolumeX,
   X,
@@ -20,6 +21,7 @@ import { useViewMode } from "@/components/mode-provider";
 type CommandItem = {
   label: string;
   hint: string;
+  shortcut?: string;
   icon: typeof Layers3;
   action: () => void;
 };
@@ -72,6 +74,18 @@ export function CommandDock() {
         hint: "External",
         icon: ExternalLink,
         action: () => window.open("https://github.com/highonranking", "_blank"),
+      },
+      {
+        label: "Launch Terminal Portfolio",
+        hint: "cmd.abhinavdixit.com",
+        shortcut: "T",
+        icon: Terminal,
+        action: () =>
+          window.open(
+            "https://cmd.abhinavdixit.com",
+            "_blank",
+            "noopener,noreferrer",
+          ),
       },
       {
         label: "Send an email",
@@ -131,6 +145,34 @@ export function CommandDock() {
   }, []);
 
   useEffect(() => {
+    if (!open) return;
+
+    const handleTerminalShortcut = (event: KeyboardEvent) => {
+      if (
+        event.key.toLowerCase() !== "t" ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        query
+      ) {
+        return;
+      }
+
+      const target = event.target as HTMLElement | null;
+      if (!target?.matches("input, textarea, [contenteditable='true']")) return;
+
+      event.preventDefault();
+      const terminal = items.find(
+        (item) => item.label === "Launch Terminal Portfolio",
+      );
+      if (terminal) activate(terminal);
+    };
+
+    window.addEventListener("keydown", handleTerminalShortcut);
+    return () => window.removeEventListener("keydown", handleTerminalShortcut);
+  }, [items, open, query]);
+
+  useEffect(() => {
     if (open) window.setTimeout(() => inputRef.current?.focus(), 50);
   }, [open]);
 
@@ -180,6 +222,15 @@ export function CommandDock() {
           <span>GitHub</span>
         </a>
         <div className="dock-separator dock-secondary" />
+        <a
+          className="dock-button dock-secondary"
+          href="https://cmd.abhinavdixit.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open interactive terminal portfolio"
+        >
+          <Terminal size={14} strokeWidth={1.5} />
+        </a>
         <button
           type="button"
           className="dock-button dock-secondary"
@@ -237,7 +288,10 @@ export function CommandDock() {
                       <item.icon size={15} strokeWidth={1.5} />
                       {item.label}
                     </span>
-                    <kbd>{item.hint}</kbd>
+                    <kbd>
+                      {item.hint}
+                      {item.shortcut ? ` · ${item.shortcut}` : ""}
+                    </kbd>
                   </button>
                 ))}
                 {filteredItems.length === 0 && (
