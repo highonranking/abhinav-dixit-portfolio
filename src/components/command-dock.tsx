@@ -9,6 +9,7 @@ import {
   Layers3,
   Link,
   Mail,
+  Package,
   Search,
   Terminal,
   Volume2,
@@ -50,6 +51,12 @@ export function CommandDock() {
         hint: "Yatra migration",
         icon: Braces,
         action: () => navigate("#systems"),
+      },
+      {
+        label: "Explore open-source projects",
+        hint: "Curly / npm",
+        icon: Package,
+        action: () => navigate("#open-source"),
       },
       {
         label: "Toggle X-ray architecture view",

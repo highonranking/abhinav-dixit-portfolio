@@ -229,7 +229,7 @@ export function SystemsLab() {
     >
       <header className="lab-header">
         <div>
-          <p className="section-kicker">04 / Engineering lab</p>
+          <p className="section-kicker">05 / Engineering lab</p>
           <h2 className="section-title" data-kinetic>
             Feel the trade-offs.
             <br />

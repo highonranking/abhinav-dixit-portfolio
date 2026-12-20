@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SpecularCard } from "@/components/specular-card";
 import { YatraProofArtifact } from "@/components/yatra-proof-artifact";
 import { ArchitectureReceipt } from "@/components/architecture-receipt";
+import { OpenSourceProjects } from "@/components/open-source-projects";
 import { SystemsLab } from "@/components/systems-lab";
 
 const proof = [
@@ -75,12 +76,14 @@ export function WorkChapters() {
           </div>
         </div>
 
+        <OpenSourceProjects />
+
         <div
           id="systems"
           data-component="systems-section / architecture"
           data-xray="Systems"
         >
-          <p className="section-kicker">03 / Architecture</p>
+          <p className="section-kicker">04 / Architecture</p>
           <h2 className="section-title" data-kinetic>
             Built to survive
             <br />
@@ -141,7 +144,7 @@ export function WorkChapters() {
           data-xray="Contact"
         >
           <p className="section-kicker" style={{ justifyContent: "center" }}>
-            05 / Open channel
+            06 / Open channel
           </p>
           <h2>
             Let&apos;s make the web
